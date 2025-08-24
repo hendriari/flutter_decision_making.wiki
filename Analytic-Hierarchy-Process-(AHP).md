@@ -23,7 +23,7 @@
 ## 📚 Usage Guide
 You can use this package in two ways depending on your needs:
 
-1. Using all algorithms together  
+**1. Using all algorithms together**
    Initialize the `FlutterDecisionMaking` class to access all available algorithms.
 
 ```dart
@@ -42,7 +42,7 @@ _ahpResult = await _decisionMaking.ahp.getAhpResult(...);
 
 This is the easiest way if you want to use multiple algorithms in your project.
 
-2. Using a specific algorithm only
+**2. Using a specific algorithm only**
 
 If you only need a single algorithm (e.g., AHP), you can import and initialize it directly:
 
@@ -60,9 +60,9 @@ void initState() {
 _ahpResult = await _ahp.getAhpResult(...);
 ```
 
-### 🛠️ User Guide
+#### 🛠️ User Guide
 
-### 1. Define Criteria and Alternatives
+**1. Define Criteria and Alternatives**
 
 Each item must have a unique ID. If not provided, the package auto-generates it.
 
@@ -78,7 +78,7 @@ final alternatives = [
 ];
 ```
 
-### 2. Identification and Generate Hierarchy
+**2. Identification and Generate Hierarchy**
 
 Validate and prepare your inputs.
 
@@ -87,7 +87,7 @@ List<AhpHierarchy> hierarchy = await _ahp.generateHierarchy(listCriteria: criter
 ```
 **This hierarchy structure is essential for the next steps.**
 
-### 3. Generate pairwise matrix inputs for criteria and alternative
+**3. Generate pairwise matrix inputs for criteria and alternative**
 ```dart
 /// Generate pairwise matrix criteria inputs
 List<PairwiseComparisonInput> criteriaInputs = await _ahp. generateCriteriaInputs();
@@ -97,11 +97,11 @@ List<PairwiseAlternativeInput> alternativeInputs = await _ahp.generateAlternativ
 ```
 After completing this process, you can render the alternatives and their corresponding criteria in your UI.
 
-### 4. Input Pairwise Matrix and Generate Result
+**4. Input Pairwise Matrix and Generate Result**
 
-#### _You can use custom descriptions for each value when displaying the scale to users, but the numeric values must still conform to the Saaty scale._
+**_You can use custom descriptions for each value when displaying the scale to users, but the numeric values must still conform to the Saaty scale._**
 
-#### _The package only accepts values from 1 to 9 for each comparison._
+**_The package only accepts values from 1 to 9 for each comparison._**
 
 Saaty scale:
 
@@ -180,20 +180,20 @@ _ahpResult = await _ahp.getAhpResult(
     inputsCriteria: criteriaInputs,
     inputsAlternative: alternativeInputs);
 ```
-### 🛠️ How AHP Works
+#### 🛠️ How AHP Works
 
-#### on generate result, AHP will do
+**on generate result, AHP will do**
 
-### 1. Calculate Pairwise Matrix
+**1. Calculate Pairwise Matrix**
 Calculate pairwise comparison matrix from criteria or alternatives input.
 
-### 2. Calculate Approximate Eigenvector
+**2. Calculate Approximate Eigenvector**
 Calculate priority weights (eigenvector) from the pairwise matrix.
 
-### 3. Check Consistency Ratio
+**3. Check Consistency Ratio**
 Compute and verify matrix consistency using the Consistency Ratio (CR).
 
-### 4. Calculate Result
+**4. Calculate Result**
 Calculate final scores for alternatives based on criteria and alternative weights, including consistency checks.
 
 The result includes:
@@ -236,7 +236,7 @@ class AhpResultDetail {
 ---
 ## 🔍 Sample Case
 
-### 1. Pairwise Comparison Matrix
+**1. Pairwise Comparison Matrix**
 
 |        | C1    | C2    | C3    |
 |--------|-------|-------|-------|
@@ -244,7 +244,7 @@ class AhpResultDetail {
 | **C2** | 1.000 | 1.000 | 7.000 |
 | **C3** | 0.200 | 0.143 | 1.000 |
 
-### 2. Matrix Normalization
+**2. Matrix Normalization**
 
 Column totals:
 
@@ -260,7 +260,7 @@ Normalized matrix:
 | **C2** | 0.455  | 0.467  | 0.538  |
 | **C3** | 0.091  | 0.067  | 0.077  |
 
-### 3. Eigenvector (Priority of Each Criterion)
+**3. Eigenvector (Priority of Each Criterion)**
 
 | Criterion | Priority |
 |-----------|----------|
@@ -273,23 +273,23 @@ Normalized matrix:
 - Followed by C1 (43.6%)
 - C3 has a low weight (7.8%)
 
-### 4. Consistency Ratio (CR)
+**4. Consistency Ratio (CR)**
 
-#### a. λ_max Value
+a. λ_max Value
 
 λ_max = 3.078
 
-#### b. Consistency Index (CI)
+b. Consistency Index (CI)
 
 CI = (λ_max - n) / (n - 1) = (3.078 - 3) / 2 = 0.039
 
-#### c. Consistency Ratio (CR)
+c. Consistency Ratio (CR)
 
 Random Index (RI) for n=3 is 0.58
 
 CR = CI / RI = 0.039 / 0.58 ≈ 0.067
 
-### 5. Conclusion
+**5. Conclusion**
 
 - **Consistency Ratio (CR) = 0.067 < 0.1**, which means the **level of consistency is still acceptable.**
 - The criterion weights can be used for further decision-making.
