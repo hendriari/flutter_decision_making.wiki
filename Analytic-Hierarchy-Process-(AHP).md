@@ -19,48 +19,7 @@
 - Built-in performance profiling (dev-friendly)
 
 ---
-
-## 📚 Usage Guide
-You can use this package in two ways depending on your needs:
-
-**1. Using all algorithms together**
-   Initialize the `FlutterDecisionMaking` class to access all available algorithms.
-
-```dart
-late FlutterDecisionMaking _decisionMaking;
-AhpResult? _ahpResult;
-
-@override
-void initState() {
-  super.initState();
-  _decisionMaking = FlutterDecisionMaking();
-}
-
-// Usage example:
-_ahpResult = await _decisionMaking.ahp.getAhpResult(...);
-```
-
-This is the easiest way if you want to use multiple algorithms in your project.
-
-**2. Using a specific algorithm only**
-
-If you only need a single algorithm (e.g., AHP), you can import and initialize it directly:
-
-```dart
-late AHP _ahp;
-AhpResult? _ahpResult;
-
-@override
-void initState() {
-  super.initState();
-  _ahp = AHP();
-}
-
-// Usage example:
-_ahpResult = await _ahp.getAhpResult(...);
-```
-
-#### 🛠️ User Guide
+## 🔧 User Guide
 
 **1. Define Criteria and Alternatives**
 
@@ -180,7 +139,7 @@ _ahpResult = await _ahp.getAhpResult(
     inputsCriteria: criteriaInputs,
     inputsAlternative: alternativeInputs);
 ```
-#### 🛠️ How AHP Works
+## 🛠️ How AHP Works
 
 **on generate result, AHP will do**
 
@@ -305,13 +264,3 @@ CR = CI / RI = 0.039 / 0.58 ≈ 0.067
     - Duplicate IDs
     - Empty inputs
     - Invalid matrix dimensions
-
----
-
-## 📈 Performance Profiling
-
-Major method logs:
-- Start and end timestamps.
-- Execution duration (in milliseconds).
-
-> Useful for debugging and optimization during development.
