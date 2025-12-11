@@ -312,11 +312,6 @@ For **Battery Life** (benefit criteria): normalized = value / max_value
 
 ## 🚨 Common Errors and Solutions
 
-|"Zero value found in cost criteria" | Cost criterion has 0 rating | Use positive values for cost criteria |
-|"Value exceeds maximum" | Rating > maxValue | Ensure ratings don't exceed criterion's maxValue |
-|"Total criteria weight cannot be zero" | All weights are 0 | Set positive weights for criteria |
-|"Weight cannot be negative" | Negative weight value | Use only non-negative weights |
-
 | Error                                 | Cause                       | Solution                                         |
 |---------------------------------------|-----------------------------|--------------------------------------------------|
 |"Alternatives list cannot be empty!"   | No alternatives provided    | Add at least one alternative                     |
