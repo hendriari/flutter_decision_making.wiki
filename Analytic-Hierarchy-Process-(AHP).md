@@ -24,7 +24,7 @@
 ---
 ## 🔧 User Guide
 
-#### Getting Started
+#### ➛ Getting Started
 
 First, initialize the AHP instance:
 
@@ -35,7 +35,7 @@ final _ahp = AHP();
 ```
 This is your main interface for all AHP operations.
 
-#### Step 1: Define Criteria and Alternatives
+#### ➛ Step 1: Define Criteria and Alternatives
 
 Each item must have a unique ID. If not provided, the package auto-generates it.
 
@@ -53,7 +53,7 @@ final alternatives = [
 ];
 ```
 ---
-#### Step 2: Generate Hierarchy
+#### ➛ Step 2: Generate Hierarchy
 
 Validate and prepare your inputs. This creates the decision structure linking criteria to alternatives.
 
@@ -76,7 +76,7 @@ List<AhpHierarchy> hierarchy = await _ahp.generateHierarchy(
 
 ---
 
-#### Step 3: Generate Pairwise Comparison Templates
+#### ➛ Step 3: Generate Pairwise Comparison Templates
 
 Generate templates for both criteria and alternatives that you'll fill with user comparisons.
 
@@ -109,7 +109,7 @@ After completing this process, you can render the alternatives and their corresp
 
 ---
 
-#### Step 4: Get Saaty Comparison Scale
+#### ➛ Step 4: Get Saaty Comparison Scale
 
 The package provides a built-in Saaty scale that you can use directly in your UI:
 
@@ -140,7 +140,7 @@ for (var scale in scales) {
 
 ---
 
-#### Step 5: Fill Pairwise Comparisons
+#### ➛ Step 5: Fill Pairwise Comparisons
 
 Use the update methods to fill in user comparisons. These methods return updated copies of the input lists.
 
@@ -181,7 +181,7 @@ alternativeInputs = _ahp.updateAlternativeInputs(
 
 ---
 
-#### Step 6: Calculate Results
+#### ➛ Step 6: Calculate Results
 
 Once all comparisons are complete, calculate the final AHP scores:
 
@@ -225,7 +225,7 @@ The method validates that:
 
 **When generating results, AHP performs these steps:**
 
-#### 1. Generate Pairwise Comparison Matrices
+#### ➛ 1. Generate Pairwise Comparison Matrices
 - For criteria: one n×n matrix where n = number of criteria
 - For alternatives: m matrices where m = number of criteria, each with size k×k where k = number of alternatives
 
@@ -245,7 +245,7 @@ The method validates that:
 
 ---
 
-#### 2. Calculate Eigenvectors (Priority Vectors)
+#### ➛ 2. Calculate Eigenvectors (Priority Vectors)
 
 Uses the **Normalized Column Averaging Method**:
 
@@ -265,7 +265,7 @@ From the matrix above:
 
 ---
 
-#### 3. Check Consistency Ratio (CR)
+#### ➛ 3. Check Consistency Ratio (CR)
 
 Validates the logical consistency of pairwise comparisons.
 
@@ -299,7 +299,7 @@ Where:
 
 ---
 
-#### 4. Calculate Final Scores
+#### ➛ 4. Calculate Final Scores
 
 Combines criteria weights with alternative priorities:
 
@@ -317,7 +317,7 @@ For each alternative:
 
 ---
 
-#### 5. Result Structure
+#### ➛ 5. Result Structure
 
 The result includes comprehensive information:
 
@@ -352,7 +352,7 @@ If any inconsistencies are detected (CR > 0.1), the `note` field contains a deta
 
 **Problem**: Selecting the best smartphone among three options based on Price, Camera Quality, and Battery Life.
 
-#### 1. Define Problem
+#### ➛ 1. Define Problem
 
 Criteria:
 
@@ -368,7 +368,7 @@ Alternatives:
 
 ---
 
-#### 2. Pairwise Comparison Matrix - Criteria
+#### ➛ 2. Pairwise Comparison Matrix - Criteria
 
 User judgments:
 
@@ -386,7 +386,7 @@ User judgments:
 
 ---
 
-#### 3. Matrix Normalization - Criteria
+#### ➛ 3. Matrix Normalization - Criteria
 
 **Column totals:**
 
@@ -404,7 +404,7 @@ User judgments:
 
 ---
 
-#### 4. Eigenvector (Criteria Priority Weights)
+#### ➛ 4. Eigenvector (Criteria Priority Weights)
 
 Row averages of normalized matrix:
 
@@ -422,7 +422,7 @@ Row averages of normalized matrix:
 
 ---
 
-#### 5. Consistency Ratio (CR) - Criteria
+#### ➛ 5. Consistency Ratio (CR) - Criteria
 
 **Calculation:**
 
@@ -442,7 +442,7 @@ d. CR = 0.041 / 0.58 = 0.071
 
 ---
 
-#### 6. Alternative Comparisons (simplified)
+#### ➛ 6. Alternative Comparisons (simplified)
 
 For each criterion, compare alternatives:
 
@@ -472,7 +472,7 @@ Resulting priorities: A = 0.717, B = 0.217, C = 0.066
 
 ---
 
-#### 7. Final Score Calculation
+#### ➛ 7. Final Score Calculation
 
 **Formula**: Score = (Price weight × Price priority) + (Camera weight × Camera priority) + (Battery weight × Battery priority)
 
@@ -493,7 +493,7 @@ Resulting priorities: A = 0.717, B = 0.217, C = 0.066
 
 ---
 
-#### 8. Final Ranking
+#### ➛ 8. Final Ranking
 
 | Rank | Alternative | Score |  Conclusion                                            |
 |------|-------------|-------|--------------------------------------------------------|
@@ -503,7 +503,7 @@ Resulting priorities: A = 0.717, B = 0.217, C = 0.066
 
 ---
 
-#### 9. Consistency Check Summary
+#### ➛ 9. Consistency Check Summary
 
 **Criteria Consistency:**
 
@@ -517,5 +517,4 @@ Under Battery: CR = 0.045 ✅
 
 **Overall**: All comparisons are consistent. The results are reliable for decision-making.
 
----
 
