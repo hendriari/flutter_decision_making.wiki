@@ -24,7 +24,7 @@
 ---
 ## 🔧 User Guide
 
-#### ➛ Getting Started
+**➛ Getting Started**
 
 First, initialize the AHP instance:
 
@@ -35,7 +35,7 @@ final _ahp = AHP();
 ```
 This is your main interface for all AHP operations.
 
-#### ➛ Step 1: Define Criteria and Alternatives
+**➛ Step 1: Define Criteria and Alternatives**
 
 Each item must have a unique ID. If not provided, the package auto-generates it.
 
@@ -53,7 +53,7 @@ final alternatives = [
 ];
 ```
 ---
-#### ➛ Step 2: Generate Hierarchy
+**➛ Step 2: Generate Hierarchy**
 
 Validate and prepare your inputs. This creates the decision structure linking criteria to alternatives.
 
@@ -76,7 +76,7 @@ List<AhpHierarchy> hierarchy = await _ahp.generateHierarchy(
 
 ---
 
-#### ➛ Step 3: Generate Pairwise Comparison Templates
+**➛ Step 3: Generate Pairwise Comparison Templates**
 
 Generate templates for both criteria and alternatives that you'll fill with user comparisons.
 
@@ -109,7 +109,7 @@ After completing this process, you can render the alternatives and their corresp
 
 ---
 
-#### ➛ Step 4: Get Saaty Comparison Scale
+**➛ Step 4: Get Saaty Comparison Scale**
 
 The package provides a built-in Saaty scale that you can use directly in your UI:
 
@@ -140,7 +140,7 @@ for (var scale in scales) {
 
 ---
 
-#### ➛ Step 5: Fill Pairwise Comparisons
+**➛ Step 5: Fill Pairwise Comparisons**
 
 Use the update methods to fill in user comparisons. These methods return updated copies of the input lists.
 
@@ -181,7 +181,7 @@ alternativeInputs = _ahp.updateAlternativeInputs(
 
 ---
 
-#### ➛ Step 6: Calculate Results
+**➛ Step 6: Calculate Results**
 
 Once all comparisons are complete, calculate the final AHP scores:
 
@@ -225,7 +225,7 @@ The method validates that:
 
 **When generating results, AHP performs these steps:**
 
-#### ➛ 1. Generate Pairwise Comparison Matrices
+**➛ 1. Generate Pairwise Comparison Matrices**
 - For criteria: one n×n matrix where n = number of criteria
 - For alternatives: m matrices where m = number of criteria, each with size k×k where k = number of alternatives
 
@@ -245,7 +245,7 @@ The method validates that:
 
 ---
 
-#### ➛ 2. Calculate Eigenvectors (Priority Vectors)
+**➛ 2. Calculate Eigenvectors (Priority Vectors)**
 
 Uses the **Normalized Column Averaging Method**:
 
@@ -265,7 +265,7 @@ From the matrix above:
 
 ---
 
-#### ➛ 3. Check Consistency Ratio (CR)
+**➛ 3. Check Consistency Ratio (CR)**
 
 Validates the logical consistency of pairwise comparisons.
 
@@ -299,7 +299,7 @@ Where:
 
 ---
 
-#### ➛ 4. Calculate Final Scores
+**➛ 4. Calculate Final Scores**
 
 Combines criteria weights with alternative priorities:
 
@@ -317,7 +317,7 @@ For each alternative:
 
 ---
 
-#### ➛ 5. Result Structure
+**➛ 5. Result Structure**
 
 The result includes comprehensive information:
 
@@ -352,7 +352,7 @@ If any inconsistencies are detected (CR > 0.1), the `note` field contains a deta
 
 **Problem**: Selecting the best smartphone among three options based on Price, Camera Quality, and Battery Life.
 
-#### ➛ 1. Define Problem
+**➛ 1. Define Problem**
 
 Criteria:
 
@@ -368,7 +368,7 @@ Alternatives:
 
 ---
 
-#### ➛ 2. Pairwise Comparison Matrix - Criteria
+**➛ 2. Pairwise Comparison Matrix - Criteria**
 
 User judgments:
 
@@ -386,7 +386,7 @@ User judgments:
 
 ---
 
-#### ➛ 3. Matrix Normalization - Criteria
+**➛ 3. Matrix Normalization - Criteria**
 
 **Column totals:**
 
@@ -404,7 +404,7 @@ User judgments:
 
 ---
 
-#### ➛ 4. Eigenvector (Criteria Priority Weights)
+**➛ 4. Eigenvector (Criteria Priority Weights)**
 
 Row averages of normalized matrix:
 
@@ -422,7 +422,7 @@ Row averages of normalized matrix:
 
 ---
 
-#### ➛ 5. Consistency Ratio (CR) - Criteria
+**➛ 5. Consistency Ratio (CR) - Criteria**
 
 **Calculation:**
 
@@ -442,7 +442,7 @@ d. CR = 0.041 / 0.58 = 0.071
 
 ---
 
-#### ➛ 6. Alternative Comparisons (simplified)
+**➛ 6. Alternative Comparisons (simplified)**
 
 For each criterion, compare alternatives:
 
@@ -472,7 +472,7 @@ Resulting priorities: A = 0.717, B = 0.217, C = 0.066
 
 ---
 
-#### ➛ 7. Final Score Calculation
+**➛ 7. Final Score Calculation**
 
 **Formula**: Score = (Price weight × Price priority) + (Camera weight × Camera priority) + (Battery weight × Battery priority)
 
@@ -493,7 +493,7 @@ Resulting priorities: A = 0.717, B = 0.217, C = 0.066
 
 ---
 
-#### ➛ 8. Final Ranking
+**➛ 8. Final Ranking**
 
 | Rank | Alternative | Score |  Conclusion                                            |
 |------|-------------|-------|--------------------------------------------------------|
@@ -503,7 +503,7 @@ Resulting priorities: A = 0.717, B = 0.217, C = 0.066
 
 ---
 
-#### ➛ 9. Consistency Check Summary
+**➛ 9. Consistency Check Summary**
 
 **Criteria Consistency:**
 
@@ -517,4 +517,193 @@ Under Battery: CR = 0.045 ✅
 
 **Overall**: All comparisons are consistent. The results are reliable for decision-making.
 
+---
 
+## ⚙️ Architecture Notes
+
+**Design Patterns**
+
+- Clean Architecture: Separates data, domain, and presentation layers
+- Repository Pattern: Abstracts data source access
+- Use Case Pattern: Encapsulates business logic for each operation
+- Immutable Data Classes: All entities use immutable patterns with copyWith()
+
+**Key Components**
+
+- AHP Class: Main interface wrapping all functionality
+- AhpLocalDatasource: Core algorithm implementation
+- AhpRepository: Repository interface for data operations
+- Use Cases: Individual operations (identification, hierarchy generation, calculation, etc.)
+- DTOs & Mappers: Data transfer objects for isolate communication
+
+**Internal State Management**
+
+The `AHP` class maintains internal state:
+
+```dart
+AhpIdentification _currentAhpIdentification
+```
+
+This stores validated criteria and alternatives after `generateHierarchy()` is called, allowing subsequent operations without re-passing this data.
+
+**Performance Optimizations**
+
+- Unique ID Generation: Uses `DecisionMakingHelper.getCustomUniqueId()`
+- Integrated Performance Profiling: All major operations tracked with `Stopwatch`
+- Automatic Isolate Usage:
+    - Triggered when criteria OR alternatives > 15 items
+    - Only on non-web platforms (web doesn't support isolates)
+    - Flag `_useIsolate` controls processing mode
+- Efficient Matrix Operations: O(n²) algorithms for eigenvector calculation
+
+**Validation & Error Handling**
+
+Strong validation at every step:
+
+- Empty input checks
+- Duplicate ID detection
+- Matrix dimension validation
+- Consistency ratio validation
+- Null value checks
+- Helpful exception messages with context
+
+**Consistency Tolerance**
+
+Uses epsilon comparison for floating-point:
+
+```
+if ((cr - 0.1) > 1e-5)  // Not just: if (cr > 0.1)
+```
+
+This prevents false negatives from floating-point precision issues.
+
+---
+
+## 🎯 Best Practices
+
+**1. Data Preparation**
+
+- Limit to 15 or fewer items for optimal web performance
+- Use meaningful names for criteria and alternatives
+- Provide IDs if you need specific identification (otherwise auto-generated)
+- Keep hierarchy depth simple (criteria → alternatives, no sub-criteria)
+
+**2. Making Comparisons**
+
+- Be consistent: If A > B and B > C, then A should be > C
+- Use appropriate scale values: Don't overuse extreme values (9)
+- Take your time: Thoughtful comparisons produce better results
+- Review CR: If CR > 0.1, revise your judgments
+
+**3. Scale Usage Guidelines**
+
+| Value | Description                                |
+|-------|--------------------------------------------|
+|1      | Elements are equally important             |
+|2-3    | One element is slightly more important     |
+|4-5    | One element is moderately more important   |
+|6-7    | One element is strongly more important     |
+|8-9    | One element dominates the other            |
+
+**4. Interpreting Results**
+
+- Scores are relative, not absolute measures
+- Small differences in scores may not be meaningful
+- Check consistency before making final decisions
+- Consider the context - numbers don't tell the whole story
+
+**5. Performance Considerations**
+
+- For web apps: Keep criteria + alternatives ≤ 30 total
+- For mobile/desktop: Up to 100 items supported
+- Large datasets: Consider breaking into sub-problems
+- Isolate threshold: Automatically handled at 15+ items
+
+**6. Error Prevention**
+
+```dart
+try {
+  final result = await _ahp.getAhpResult(
+    hierarchy: hierarchy,
+    inputsCriteria: criteriaInputs,
+    inputsAlternative: alternativeInputs,
+  );
+  
+  if (!result.isConsistentCriteria || !result.isConsistentAlternative) {
+    // Handle inconsistency
+    showWarning(result.note);
+  }
+  
+  // Use results
+  displayResults(result.results);
+  
+} catch (e) {
+  // Handle errors gracefully
+  showError('Failed to calculate: $e');
+}
+```
+
+---
+
+## 🚨 Error Handling
+
+**Common Errors and Solutions**
+
+| Error Message                     | When It Occurs                                                  | Solution                                 |
+|-----------------------------------|-----------------------------------------------------------------|------------------------------------------|
+|"Criteria can't be empty!"         | Calling `generateHierarchy()` with empty criteria list          | Provide at least one criterion           |
+|"Alternative can't be empty!"      | Calling `generateHierarchy()` with empty alternatives list      | Provide at least one alternative         |
+|"Too much data, please limit..."   | Criteria or alternatives exceed 100 items                       | Reduce the number of items to ≤100       |
+|"Please generate hierarchy first!" | Calling `generateCriteriaInputs()` before `generateHierarchy()` | Call `generateHierarchy()` first         |
+|"Please complete all values..."    | Calculating results with unfilled comparisons                   | Fill all comparison values               |
+|"Matrix must be square..."         | Internal error in eigenvector calculation                       | Check for data corruption                |
+|"Alternative matrix is empty"      | No alternatives provided for final score                        | Ensure alternatives are properly defined |
+
+**Handling Consistency Warnings**
+
+When CR > 0.1, the result will include:
+
+- `isConsistentCriteria` or `isConsistentAlternative` = false
+- `note` field with detailed explanation
+
+**Recommended Actions:**
+
+1. Review the specific comparisons mentioned in the note
+2. Check for logical inconsistencies (e.g., A>B, B>C, but C>A)
+3. Revise judgments to be more consistent
+4. Recalculate results
+
+```dart
+if (!result.isConsistentCriteria) {
+  print('Criteria comparisons are inconsistent!');
+  print('CR: ${result.consistencyCriteriaRatio}');
+  print(result.note);
+  // Prompt user to revise criteria comparisons
+}
+```
+
+---
+
+## 📚 Additional Resources
+
+**Further Reading**
+
+- Saaty, T.L. (1980). The Analytic Hierarchy Process. McGraw-Hill.
+- Saaty, T.L. (2008). "Decision making with the analytic hierarchy process." International Journal of Services Sciences.
+
+**When to Use AHP**
+
+**✅ Good for:**
+
+- Multi-criteria decision problems
+- Subjective judgments needed
+- Hierarchy of objectives exists
+- Need for consistency checking
+- Stakeholder consensus building
+
+**❌ Not ideal for:**
+
+- Purely objective data (use weighted sum instead)
+- Real-time decisions (computation intensive)
+- Extremely large datasets (>100 items)
+-Simple binary choices
