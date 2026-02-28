@@ -706,4 +706,4 @@ if (!result.isConsistentCriteria) {
 - Purely objective data (use weighted sum instead)
 - Real-time decisions (computation intensive)
 - Extremely large datasets (>100 items)
--Simple binary choices
+- Simple binary choices
